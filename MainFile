@@ -1,0 +1,53 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import random
+
+categories = ['Food', 'Travel', 'Fashion', 'Fitness', 'Music', 'Culture', 'Family', 'Health']
+
+n=1000
+data={
+    'Date': pd.date_range(start='2020-01-01',periods=n),
+    'Category': [random.choice(categories)for _ in range(n)],
+    'Likes': np.random.randint(0,20000,size=n)
+}
+
+df=pd.DataFrame(data)
+
+print(df.head())
+
+print(df.info())
+
+print(df.describe())
+
+category_counts=df['Category'].value_counts()
+print(category_counts)
+
+df.dropna(inplace=True)
+
+df.drop_duplicates(inplace=True)
+
+df['Date']=pd.to_datetime(df['Date'])
+
+df['Likes']=df['Likes'].astype(int)
+
+print(df)
+
+sns.histplot(data=df, x='Likes')
+plt.title("Histogram of likes")
+plt.xlabel('Likes')
+plt.ylabel('Frequency')
+plt.show()
+
+sns.boxplot(data=df, x='Category', y='Likes')
+plt.title('Boxplot of Likes by Category')
+plt.xticks(rotation=45)
+plt.show()
+
+mean_likes=df['Likes'].mean()
+print(f"Mean Likes: {mean_likes: .2f}")
+
+category_mean_likes=df.groupby('Category')['Likes'].mean()
+print("\nMean Likes by Category:")
+print(category_mean_likes)
